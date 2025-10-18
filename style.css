@@ -1,0 +1,232 @@
+/* Paleta Matrix: Fundo Preto, Texto Verde */
+:root {
+    --cor-fundo: #000000;
+    --cor-texto: #00ff41; /* Verde neon do Matrix */
+    --cor-detalhe: #00b33c; /* Verde mais escuro para detalhes */
+    --cor-borda: #006600;
+    --cor-acerto: #008000;
+    --cor-erro: #cc0000;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: 'Consolas', 'Monospace', monospace; /* Fonte com estilo de código */
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px; /* Reduzimos a largura para focar no cartão */
+    margin: 0 auto;
+}
+
+/* ---------------------------------------------------- */
+/* ESTILO GERAL E INTRODUÇÃO */
+/* ---------------------------------------------------- */
+
+.matrix-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--cor-detalhe);
+}
+
+.matrix-header h1 {
+    font-size: 2.5em;
+    text-shadow: 0 0 10px var(--cor-detalhe); /* Efeito neon */
+}
+
+.matrix-header p {
+    font-size: 1.2em;
+    color: var(--cor-detalhe);
+}
+
+.introducao {
+    background-color: #0d0d0d;
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 1px solid var(--cor-borda);
+    box-shadow: 0 0 15px var(--cor-borda) inset;
+    line-height: 1.6;
+}
+
+.introducao h2 {
+    color: var(--cor-texto);
+    margin-bottom: 15px;
+    border-bottom: 1px dashed var(--cor-detalhe);
+    padding-bottom: 5px;
+}
+
+/* ---------------------------------------------------- */
+/* CONTADOR */
+/* ---------------------------------------------------- */
+
+.contador-area {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px; /* Aumentamos a margem para separar do cartão */
+    font-size: 1.2em;
+    text-align: center;
+}
+
+.contador {
+    padding: 10px 15px;
+    border: 2px solid var(--cor-borda);
+    box-shadow: 0 0 8px var(--cor-borda);
+    min-width: 100px;
+}
+
+.acertos {
+    color: var(--cor-acerto);
+    border-color: var(--cor-acerto);
+}
+
+.erros {
+    color: var(--cor-erro);
+    border-color: var(--cor-erro);
+}
+
+.total-questoes {
+    color: var(--cor-detalhe);
+    border-color: var(--cor-detalhe);
+}
+
+
+/* ---------------------------------------------------- */
+/* ÁREA DO CARD ÚNICO E FLASHCARDS */
+/* ---------------------------------------------------- */
+
+.card-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza o cartão e o botão */
+}
+
+.flashcard-container {
+    perspective: 1000px;
+    width: 100%;
+    max-width: 600px; /* Define um tamanho máximo para o cartão */
+    height: 300px; /* Maior altura para melhor visualização */
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.flashcard {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.flashcard.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px;
+    border: 3px solid var(--cor-detalhe);
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    box-shadow: 0 0 20px var(--cor-borda);
+    text-align: center;
+}
+
+.card-pergunta {
+    font-size: 1.5em; /* Pergunta maior */
+    color: var(--cor-texto);
+    display: flex; /* Centraliza o texto verticalmente */
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-shadow: 0 0 5px var(--cor-detalhe);
+}
+
+.card-resposta {
+    transform: rotateY(180deg);
+    color: var(--cor-texto);
+    text-align: left;
+}
+
+.card-resposta p {
+    font-size: 1.1em;
+    color: var(--cor-detalhe);
+    margin-bottom: 10px;
+    border-bottom: 1px dashed var(--cor-detalhe);
+    padding-bottom: 5px;
+}
+
+.card-resposta .resposta-texto {
+    color: var(--cor-texto);
+    font-weight: bold;
+    font-size: 1em;
+    flex-grow: 1; /* Ocupa espaço para empurrar os botões para baixo */
+}
+
+.feedback-buttons {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 15px;
+    border-top: 1px dashed var(--cor-detalhe);
+    margin-top: 10px;
+}
+
+.feedback-buttons button, .btn-next {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    font-family: 'Consolas', monospace;
+    text-transform: uppercase;
+}
+
+.btn-acerto {
+    background-color: var(--cor-acerto);
+    color: var(--cor-fundo);
+}
+
+.btn-erro {
+    background-color: var(--cor-erro);
+    color: var(--cor-fundo);
+}
+
+/* Novo estilo para o botão Próximo Card */
+.btn-next {
+    background-color: var(--cor-detalhe);
+    color: var(--cor-ffundo);
+    font-size: 1.1em;
+    margin-top: 20px;
+    box-shadow: 0 0 10px var(--cor-detalhe);
+}
+
+.btn-next:hover {
+    background-color: #00aa33;
+    box-shadow: 0 0 15px #00ff41;
+}
+
+/* Efeitos visuais após resposta */
+.flashcard.correct .card-face {
+    border-color: var(--cor-acerto);
+    box-shadow: 0 0 25px var(--cor-acerto);
+}
+
+.flashcard.incorrect .card-face {
+    border-color: var(--cor-erro);
+    box-shadow: 0 0 25px var(--cor-erro);
+}

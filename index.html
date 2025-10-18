@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Concursos - Flashcards de TI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <header class="matrix-header">
+            <h1><i class="fas fa-cogs"></i> Matrix TI Concursos</h1>
+            <p>Seu Treinamento Inteligente para Provas de Informática.</p>
+        </header>
+
+        <section class="introducao">
+            <h2>Introdução</h2>
+            <p>
+                Bem-vindo ao *Matrix TI Concursos*! Este é o seu ambiente de simulação para dominar a informática, do básico ao avançado, exigida em concursos públicos. O sistema usa *Flashcards Inteligentes* para otimizar sua memorização e revisão. Clique no cartão da pergunta para revelar a resposta e avalie seu conhecimento. Prepare-se para ser o "Escolhido" na sua próxima prova!
+            </p>
+        </section>
+
+        <section class="contador-area">
+            <div class="contador acertos">Acertos: <span id="acertos">0</span></div>
+            <div class="contador erros">Erros: <span id="erros">0</span></div>
+            <div class="contador total-questoes">Questão: <span id="current-card-number">1</span> / 100</div>
+        </section>
+
+        <main class="card-area">
+            <div class="flashcard-container" id="flashcard-container">
+                </div>
+            
+            <button id="next-card-btn" onclick="nextCard()" style="display: none;" class="btn-next">
+                Próximo Card <i class="fas fa-arrow-right"></i>
+            </button>
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
